@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Verification - BNMC Mockup</title>
+    <style>
+        /* General Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+            font-size: 14px;
+        }
+
+        /* Responsive Container for Consistent View */
+        .container {
+            max-width: 900px;
+            width: 95%;
+            margin: 0 auto;
+            background-color: white; 
+            padding: 20px;
+            box-shadow: none; 
+            border-radius: 0; 
+            position: relative;
+            overflow: hidden; 
+            z-index: 1; 
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 5px;
+        }
+        .header img {
+            height: 80px; 
+            vertical-align: middle;
+            margin-right: 10px;
+            opacity: 1; 
+        }
+        .header-text {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 5px; 
+        }
+        .council-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4CAF50; 
+        }
+        .divider-line {
+            width: 100%;
+            height: 1px;
+            background-color: #ddd; 
+            margin: 15px 0; 
+            border: none;
+        }
+        .website-link {
+            background-color: white; 
+            color: #166f6f; 
+            font-size: 24px;
+            font-weight: normal; 
+            text-align: center;
+            padding: 5px 0;
+            margin: 15px 0 0 0;
+            border: none; 
+            text-transform: lowercase; 
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); 
+        }
+        .verification-title {
+            background: linear-gradient(to right, #FFFFB2 0%, #B2FFFF 100%); 
+            color: #2651b0; 
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px 0;
+            margin-bottom: 25px;
+            border: none; 
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            border-bottom: 1px solid #ADD8E6; 
+        }
+        .details-box-wrapper {
+            border: 1px solid #ccc;
+            padding: 10px; 
+            margin-bottom: 25px;
+            background-color: white; 
+            border-radius: 5px;
+        }
+        .person-name {
+            font-size: 1.2em; 
+            font-weight: bold;
+            text-align: center;
+            margin: 0 0 10px 0; 
+            display: none; 
+        }
+        .details-box {
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: flex-start;
+            font-size: 16px;
+            background-color: white; 
+        }
+        .profile-pic {
+            width: 100px;    
+            height: 135px;   
+            background-color: #e6e6e6; 
+            margin-left: 5px; 
+            border: 1px solid #4CAF50; 
+            object-fit: cover; 
+            border-radius: 5px; 
+            flex-shrink: 0; 
+        }
+        .personal-info-container {
+            flex-grow: 1;
+            margin-top: -3px; 
+            padding-left: 20px; 
+        }
+        .aligned-name {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 10px; 
+        }
+        .personal-info {
+            line-height: 1.5;
+            font-size: 16px;
+            text-align: left; 
+        }
+        .info-row {
+            margin-bottom: 2px;
+            display: flex;
+        }
+        .info-row strong.label {
+            font-weight: normal; 
+            margin-right: 5px;
+            white-space: nowrap;
+            min-width: 130px; 
+        }
+        .info-row span.data {
+            font-weight: bold; 
+        }
+        .qr-code {
+            width: 110px;
+            height: 110px;
+            background: url('https://i.ibb.co/bMxRX3jL/Salauddin-Nursing-Institute-2.png') no-repeat center center; 
+            background-size: cover;
+            margin-left: auto;
+            align-self: flex-start;
+            border: 1px solid #ccc;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .registration-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: separate; 
+            border-spacing: 0; 
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 8px; 
+            overflow: hidden; 
+        }
+        .registration-table th, .registration-table td {
+            border: none; 
+            border-right: 1px solid #ccc; 
+            border-bottom: 1px solid #ccc; 
+            padding: 12px 6px; 
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        .registration-table th:last-child, 
+        .registration-table td:last-child {
+            border-right: none; 
+        }
+        .registration-table tr:last-child td {
+            border-bottom: none; 
+        }
+        .registration-table thead tr:first-child th:first-child { border-top-left-radius: 7px; }
+        .registration-table thead tr:first-child th:last-child { border-top-right-radius: 7px; }
+        .registration-table tbody tr:last-child td:first-child { border-bottom-left-radius: 7px; }
+        .registration-table tbody tr:last-child td:last-child { border-bottom-right-radius: 7px; }
+        .registration-table th {
+            background-color: #4CAF50; 
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            vertical-align: top;
+        }
+        .registration-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .status-renewed {
+            color: #4CAF50; 
+            font-weight: bold;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: flex-start;
+        }
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .btn-download {
+            background-color: #4CAF50; 
+            color: white; 
+        }
+        .btn-print {
+            background-color: #3e7aff; 
+            color: white; 
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        @media print {
+            .buttons {
+                display: none;
+            }
+            .qr-code, .verification-title {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .verification-title {
+                background-color: #e6ffff; 
+            }
+            .qr-code {
+                background-color: white !important; 
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://i.ibb.co/4nzPyWvt/1000018684.png" alt="BNMC Logo" class="logo-placeholder">
+            <div class="header-text">
+                <div class="council-name">Bangladesh Nursing and Midwifery Council</div>
+            </div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="website-link">www.bnmc.gov.bd</div>
+        <div class="verification-title">ONLINE REGISTRATION VERIFICATION</div>
+        <div class="details-box-wrapper">
+            <div class="person-name"></div> 
+            <div class="details-box">
+                <img src="https://i.ibb.co/5h9B0cSB/PASSPORT-SIZE-PHOTO.jpg" alt="Profile Picture" class="profile-pic">
+                <div class="personal-info-container">
+                    <div class="aligned-name">TOHIDUR RAHMAN</div>
+                    <div class="personal-info">
+                        <div class="info-row name-detail"><strong class="label">Father's Name:</strong> <span class="data">MD. BABUL HOSSAIN</span></div>
+                        <div class="info-row name-detail"><strong class="label">Mother's Name:</strong> <span class="data">MST. TAHMINA BEGUM</span></div>
+                        <div class="info-row address-row"><strong class="label">Address:</strong> Union Parishad Road, Kashinagar, Chuddagra, Cumilla</div>
+                        <div class="info-row bold-label"><strong class="label">Working Place:</strong></div>
+                        <div class="info-row bold-label"><strong class="label">Position:</strong></div>
+                    </div>
+                </div>
+                <div class="qr-code"></div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="registration-table">
+                <thead>
+                    <tr>
+                        <th>Registration No</th>
+                        <th>Course Name</th>
+                        <th>Institution/College</th>
+                        <th>Licensing Exam Passing Date</th>
+                        <th>Date of Registration</th>
+                        <th>Date of Renew/Issue</th>
+                        <th>Renew Upto</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>73226</td>
+                        <td>Diploma in Nursing Science and Midwifery (3 Year)</td>
+                        <td>Salauddin Nursing Institute, Dhaka</td>
+                        <td>2025-09-19</td>
+                        <td>2025-12-21</td>
+                        <td>2025-12-21</td>
+                        <td>2030-12-20</td>
+                        <td><span class="status-renewed">Renewed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-download" onclick="downloadPageAsPDF()">Download PDF</button>
+            <button class="btn btn-print" onclick="window.print()">🖨 Print</button>
+        </div>
+        <div class="footer">
+            <div id="print-date-time-info"></div>
+            &copy; Bangladesh Nursing and Midwifery Council <br>
+            203, Shaheed Syed Nazrul Islam Sarani, Bijoynagar, <br>
+            Dhaka-1000 | email: info@bnmc.gov.bd
+        </div>
+    </div>
+    <script>
+        function setPrintDateTime() {
+            const now = new Date();
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const formattedDate = now.toLocaleDateString('en-GB', dateOptions);
+            const formattedTime = now.toLocaleTimeString('en-US', timeOptions);
+            const printInfoElement = document.getElementById('print-date-time-info');
+            printInfoElement.innerHTML = `Printed on: ${formattedDate} at ${formattedTime}<br><br>`;
+        }
+        function waitForImagesToLoad(selector) {
+            const images = document.querySelectorAll(selector);
+            const promises = [];
+            images.forEach(img => {
+                if (img.complete) return; 
+                promises.push(new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                }));
+            });
+            const bgElement = document.querySelector('.qr-code');
+            if (bgElement && bgElement.style.backgroundImage) {
+                promises.push(new Promise(resolve => setTimeout(resolve, 50))); 
+            }
+            return Promise.all(promises);
+        }
+        async function downloadPageAsPDF() {
+            setPrintDateTime(); 
+            await waitForImagesToLoad('.container img'); 
+            const element = document.querySelector('.container');
+            html2canvas(element, { 
+                scale: 2, 
+                useCORS: true, 
+                allowTaint: true 
+            }).then((canvas) => {
+                const imgData = canvas.toDataURL('image/jpeg', 1.0); 
+                const pdf = new jspdf.jsPDF({
+                    orientation: 'p', 
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+                pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, imgHeight);
+                pdf.save("Registration_Verification.pdf");
+                document.getElementById('print-date-time-info').innerHTML = '';
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('print-date-time-info').innerHTML = '';
+        });
+    </script>
+</body>
+</html>
